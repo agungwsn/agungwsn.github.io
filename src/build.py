@@ -62,7 +62,7 @@ person = {'@type': 'Person', '@id': SITE + '/#person', 'name': 'Agung Wasono', '
           'jobTitle': 'Senior Deputy Director', 'worksFor': {'@type': 'Organization', 'name': 'Otoritas Jasa Keuangan (OJK)', 'url': 'https://ojk.go.id'},
           'alumniOf': [{'@type': 'CollegeOrUniversity', 'name': n} for n in ('UNSW Sydney', 'Universitas Indonesia', 'UIN Sunan Kalijaga Yogyakarta')],
           'knowsAbout': ['Public policy', 'Financial sector policy', 'Insurance', 'Pension funds', 'Credit guarantees', 'International development', 'Governance'],
-          'sameAs': ['https://www.linkedin.com/in/agungwasono/', 'https://unsw.academia.edu/AgungWasono', 'https://scholar.google.com/citations?user=mR0XEyUAAAAJ']}
+          'sameAs': ['https://www.linkedin.com/in/agungwasono/', 'https://unsw.academia.edu/AgungWasono', 'https://scholar.google.com/citations?user=1IiZBA0AAAAJ']}
 
 
 def card(path, lang):
