@@ -3,7 +3,7 @@
 
 Hasil: index.html, en/index.html, satu halaman per tulisan per bahasa, style.css, sitemap.xml, robots.txt.
 """
-import datetime, html, json, re, shutil
+import datetime, hashlib, html, json, re, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,6 +52,7 @@ svg_free = re.sub(r'<svg.*?</svg>', '', S, flags=re.S)
 css = '\n'.join(re.findall(r'<style>(.*?)</style>', svg_free, re.S)).replace('[data-l=id] .e,[data-l=en] .i{display:none}', '')
 css = css.replace('.lang button', '.lang a').replace('[aria-pressed=true]', '[aria-current]')
 css += '\n.lang a{display:grid;place-items:center;text-decoration:none}\n'
+VER = hashlib.sha256(css.encode()).hexdigest()[:8]  # agar browser tidak memakai gaya lama
 header = re.search(r'<header>.*?</header>', S, re.S)[0]
 footer = re.search(r'<footer>.*?</footer>', S, re.S)[0]
 main = re.search(r'<main id="top">.*?</main>', S, re.S)[0]
@@ -108,7 +109,7 @@ def page(lang, path, alts, title, desc, body, ld, kind, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 {extra}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {fonts}
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={VER}">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False).replace('</', '<\\/')}</script>
 </head>
 <body>

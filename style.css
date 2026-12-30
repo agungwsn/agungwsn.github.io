@@ -73,15 +73,15 @@ footer{background:var(--deep);color:var(--sky);font-size:15px;padding:26px 0 34p
 /* Ikon: Lucide (lisensi ISC, https://lucide.dev) */
 .ic{display:inline-block;flex:none;width:1em;height:1em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 h2:has(>.ic),h3:has(>.ic){display:flex;gap:.36em}h2>.ic,h3>.ic{width:.86em;height:.86em;margin-top:.1em}
-.ic.tile,.ic.book{position:relative;width:56px;height:56px;border-radius:10px;background:var(--navy);-webkit-mask:none;mask:none}.ic.tile::after,.ic.book::after{content:"";position:absolute;inset:14px;background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.ic.book{width:48px;height:64px;border-radius:3px 7px 7px 3px;background:linear-gradient(90deg,#0003 5px,#ffffff40 5px 6px,#0000 6px),var(--maroon);box-shadow:3px 3px 0 #fff,4px 4px 0 #10264a55}.ic.book::after{inset:18px 10px 18px 14px}
+.ic.tile,.ic.book{position:relative;width:40px;height:40px;border-radius:8px;background:var(--navy);-webkit-mask:none;mask:none}.ic.tile::after,.ic.book::after{content:"";position:absolute;inset:10px;background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ic.book{width:32px;height:42px;border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#0003 4px,#ffffff40 4px 5px,#0000 5px),var(--maroon);margin-top:3px}.ic.book::after{inset:12px 6px 12px 10px}
 .write li:nth-child(even) .ic.book{background-color:var(--navy)}
-.m{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}.lg{display:block;width:56px;height:56px;border-radius:10px;border:1px solid #10264a26;background:#fff}
-.th img{display:block;width:112px;height:112px;object-fit:cover;border-radius:8px;box-shadow:0 0 0 1px #10264a40}.write .g .th img{width:72px;height:72px}.write li .th{padding:0}
-.pic img{display:block;width:100%;height:auto;aspect-ratio:2;object-fit:cover;border-radius:8px;margin-bottom:16px}.thes li .pic{display:block;padding:0}
-.read .ill{display:block;width:100%;height:auto;border-radius:8px;margin:0 0 32px}
-.path ol li{grid-template-columns:7.2em 56px 1fr}
-@media(max-width:600px){.path ol li{grid-template-columns:56px 1fr}.path ol time{grid-column:1/-1}.th img{width:84px;height:84px}}
+.m{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}.lg{display:block;width:40px;height:40px;border-radius:7px;border:1px solid #10264a26;background:#fff}
+.th img{display:block;width:80px;height:80px;object-fit:cover;border-radius:8px;box-shadow:0 0 0 1px #10264a40}.write .g .th img{width:48px;height:48px;border-radius:6px}.write li .th,.thes li .th{padding:0}.write .ops li .th{margin-top:4px}
+.thes small.sl{display:flex;align-items:center;gap:8px}.thes .sl .lg{width:28px;height:28px;border-radius:5px}
+.read .ill{float:right;width:320px;height:180px;border-radius:8px;margin:6px 0 18px 28px}.read dl{display:flow-root}
+.path ol li{grid-template-columns:7.2em 40px 1fr;column-gap:14px}
+@media(max-width:600px){.path ol li{grid-template-columns:40px 1fr}.path ol .lg{grid-area:1/1/span 2}.path ol time{grid-area:1/2}.path ol li>div{grid-area:2/2}.th img{width:64px;height:64px}.read .ill{float:none;margin:0 0 24px;width:100%;max-width:320px;height:auto}}
 .ic-armchair{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3' /%3E%3Cpath d='M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z' /%3E%3Cpath d='M5 18v2' /%3E%3Cpath d='M19 18v2' /%3E%3C/svg%3E")}
 .ic-award{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526' /%3E%3Ccircle cx='12' cy='8' r='6' /%3E%3C/svg%3E")}
 .ic-banknote{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' %3E%3Crect width='20' height='12' x='2' y='6' rx='2' /%3E%3Ccircle cx='12' cy='12' r='2' /%3E%3Cpath d='M6 12h.01M18 12h.01' /%3E%3C/svg%3E")}
