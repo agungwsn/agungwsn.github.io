@@ -64,6 +64,14 @@ person = {'@type': 'Person', '@id': SITE + '/#person', 'name': 'Agung Wasono', '
           'sameAs': ['https://www.linkedin.com/in/agungwasono/', 'https://unsw.academia.edu/AgungWasono', 'https://scholar.google.com/citations?user=mR0XEyUAAAAJ']}
 
 
+def card(path, lang):
+    """Gambar saat tautan dibagikan, dibuat oleh src/cards.py."""
+    f = f'/img/og/{lang}-{"home" if path == BASE[lang] else path.strip("/").split("/")[-1]}.jpg'
+    if not (ROOT / f[1:]).exists():
+        print('Belum ada', f, '- jalankan src/cards.py')
+    return f
+
+
 def page(lang, path, alts, title, desc, body, ld, kind, extra=''):
     links = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">\n' for l, u in alts.items())
     if len(alts) > 1:
@@ -92,8 +100,12 @@ def page(lang, path, alts, title, desc, body, ld, kind, extra=''):
 <meta property="og:type" content="{kind}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:locale" content="{'id_ID' if lang == 'id' else 'en_US'}">
-<meta property="og:image" content="{SITE}/agung-wasono.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE}{card(path, lang)}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(title)}">
+<meta name="twitter:card" content="summary_large_image">
 {extra}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {fonts}
 <link rel="stylesheet" href="/style.css">
@@ -132,14 +144,14 @@ for k, a in ARTS.items():
         body = pick(a, lang).replace(' hidden>', '>', 1)
         body = relink(body, lang).replace('href="#', f'href="{BASE[lang]}#')
         h1 = text(re.search(r'<h1[^>]*>(.*?)</h1>', body, re.S)[1])
-        item = next(x for x in re.findall(r'<li>.*?</li>', main, re.S) if f'href="#{k}"' in x)
+        item = next(x for x in re.findall(r'<li[^>]*>.*?</li>', main, re.S) if f'href="#{k}"' in x)
         desc = text(pick(re.search(r'<p>.*?</p>', item, re.S)[0], lang))
         by = re.search(r'class="by">([^<]*)', body)
         authors = [{'@id': SITE + '/#person', '@type': 'Person', 'name': 'Agung Wasono', 'url': SITE + '/'}]
         if by and 'Djonieri' in by[1]:
             authors.insert(0, {'@type': 'Person', 'name': 'Djonieri'})
         ld = {'@type': 'Thesis' if k.startswith('tesis') else 'Article', 'headline': h1, 'description': desc, 'inLanguage': lang, 'author': authors,
-              'datePublished': DATES[k], 'image': SITE + '/agung-wasono.jpg', 'mainEntityOfPage': SITE + url(k, lang), 'isPartOf': {'@id': SITE + '/#website'}}
+              'datePublished': DATES[k], 'image': SITE + card(url(k, lang), lang), 'mainEntityOfPage': SITE + url(k, lang), 'isPartOf': {'@id': SITE + '/#website'}}
         if ld['datePublished'] is None:
             del ld['datePublished']
         crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Agung Wasono', 'item': SITE + BASE[lang]},
