@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Membangun situs dari src/site.html. Edit src/site.html, lalu jalankan: python3 src/build.py
+
+Hasil: index.html, en/index.html, satu halaman per tulisan per bahasa, style.css, sitemap.xml, robots.txt.
+"""
+import datetime, html, json, re, shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = 'https://agungwsn.github.io'
+S = (ROOT / 'src/site.html').read_text()
+# Tanggal terbit per tulisan. Bila hanya bulan atau tahun yang diketahui, tulis sebatas itu.
+DATES = {'tarif-trump': '2025-04', 'think-globally': '2024-08', 'risiko-iklim': '2026-09-08', 'dana-pensiun': '2026-05-22',
+ 'asuransi-huru-hara': '2025-10-24', 'reasuransi-brics': '2025-07-28', 'peta-jalan-penjaminan': '2024-10-14',
+ 'ekosistem-penjaminan': '2024-06-29', 'asuransi-wajib': '2023-04-04', 'mandatory-insurance': '2023-04-03',
+ 'literasi-unit-link': '2023-02-24', 'sby-growth': '2014', 'pasca-mdgs': '2014', 'anggota-dpr': '2013-12',
+ 'decentralising-education': None, 'evidence-policy': '2015-03', 'rct-gold-standard': '2015-04', 'tesis-unsw': '2016-11', 'tesis-ui': '2012'}
+HOME = {'id': ('Agung Wasono | Kebijakan Publik, Sektor Keuangan, dan Kerja Sama Internasional',
+               'Situs pribadi Agung Wasono, Senior Deputy Director di OJK: profil, karier, opini, buku, dan tesis tentang kebijakan publik, asuransi, dana pensiun, dan pembangunan.'),
+        'en': ('Agung Wasono | Public Policy, Financial Sector and International Cooperation',
+               'Personal website of Agung Wasono, Senior Deputy Director at Indonesia’s OJK: profile, career, opinion, books and theses on public policy, insurance, pensions and development.')}
+BASE = {'id': '/', 'en': '/en/'}
+
+
+def pick(t, lang):
+    """Sisakan satu bahasa: buang elemen kelas bahasa lain, lepas penanda kelas bahasa ini."""
+    drop, keep = ('e', 'i') if lang == 'id' else ('i', 'e')
+    def close(m):
+        tag, depth = m[1], 1
+        for x in re.compile(rf'<(/?){tag}\b[^>]*>').finditer(t, m.end()):
+            depth += -1 if x[1] else 1
+            if not depth:
+                return x
+        raise ValueError(m[0])
+    while m := re.search(rf'<(\w+)(?=[^>]* class="{drop}")[^>]*>', t):
+        t = t[:m.start()] + t[close(m).end():]
+    while m := re.search(rf'<(\w+)(?=[^>]* class="{keep}")[^>]*>', t):
+        c, inner = close(m), None
+        inner = t[m.end():c.start()]
+        t = t[:m.start()] + (inner if m[1] == 'span' else m[0].replace(f' class="{keep}"', '') + inner + c[0]) + t[c.end():]
+    return t
+
+
+text = lambda h: html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h))).strip()
+esc = lambda s: html.escape(s, quote=True)
+ARTS = {m[1]: m[0] for m in re.finditer(r'<article class="read" id="([^"]+)".*?</article>', S, re.S)}
+assert set(ARTS) == set(DATES), set(ARTS) ^ set(DATES)
+langs = lambda k: ('en',) if ' class="i" lang="id"' not in ARTS[k] else ('id', 'en')
+url = lambda k, l: f'/en/writing/{k}/' if l == 'en' else f'/tulisan/{k}/'
+
+svg_free = re.sub(r'<svg.*?</svg>', '', S, flags=re.S)
+css = '\n'.join(re.findall(r'<style>(.*?)</style>', svg_free, re.S)).replace('[data-l=id] .e,[data-l=en] .i{display:none}', '')
+css = css.replace('.lang button', '.lang a').replace('[aria-pressed=true]', '[aria-current]')
+css += '\n.lang a{display:grid;place-items:center;text-decoration:none}\n'
+header = re.search(r'<header>.*?</header>', S, re.S)[0]
+footer = re.search(r'<footer>.*?</footer>', S, re.S)[0]
+main = re.search(r'<main id="top">.*?</main>', S, re.S)[0]
+main = re.sub(r'<style>.*?</style>\n?', '', main, flags=re.S)
+fonts = re.search(r'<link rel="stylesheet" href="https://fonts[^>]*>', S)[0]
+person = {'@type': 'Person', '@id': SITE + '/#person', 'name': 'Agung Wasono', 'url': SITE + '/', 'image': SITE + '/agung-wasono.jpg',
+          'jobTitle': 'Senior Deputy Director', 'worksFor': {'@type': 'Organization', 'name': 'Otoritas Jasa Keuangan (OJK)', 'url': 'https://ojk.go.id'},
+          'alumniOf': [{'@type': 'CollegeOrUniversity', 'name': n} for n in ('UNSW Sydney', 'Universitas Indonesia', 'UIN Sunan Kalijaga Yogyakarta')],
+          'knowsAbout': ['Public policy', 'Financial sector policy', 'Insurance', 'Pension funds', 'Credit guarantees', 'International development', 'Governance'],
+          'sameAs': ['https://www.linkedin.com/in/agungwasono/', 'https://unsw.academia.edu/AgungWasono', 'https://scholar.google.com/citations?user=mR0XEyUAAAAJ']}
+
+
+def page(lang, path, alts, title, desc, body, ld, kind, extra=''):
+    links = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">\n' for l, u in alts.items())
+    if len(alts) > 1:
+        links += f'<link rel="alternate" hreflang="x-default" href="{SITE}{alts["id"]}">\n'
+    head = pick(header, lang)
+    home = path == BASE[lang]
+    head = head.replace('href="#top"', f'href="{BASE[lang]}"')
+    if not home:
+        head = head.replace('href="#', f'href="{BASE[lang]}#')
+    other = lambda l: alts.get(l, BASE[l] + '#tulisan')
+    toggle = ''.join(f'<a href="{other(l)}" hreflang="{l}" lang="{l}" aria-label="{n}"{" aria-current=true" if l == lang else ""}>{l.upper()}</a>'
+                     for l, n in (('id', 'Bahasa Indonesia'), ('en', 'English')))
+    head = re.sub(r'(<div class="lang"[^>]*>).*?</div>', lambda m: m[1] + toggle + '</div>', head, flags=re.S)
+    out = f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="author" content="Agung Wasono">
+<link rel="canonical" href="{SITE}{path}">
+{links}<meta property="og:site_name" content="Agung Wasono">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="{kind}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:locale" content="{'id_ID' if lang == 'id' else 'en_US'}">
+<meta property="og:image" content="{SITE}/agung-wasono.jpg">
+<meta name="twitter:card" content="summary">
+{extra}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{fonts}
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False).replace('</', '<\\/')}</script>
+</head>
+<body>
+{head}
+{body}
+{pick(footer, lang)}
+</body>
+</html>
+'''
+    f = ROOT / path.strip('/') / 'index.html'
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(out)
+    PAGES.append((path, alts))
+
+
+def relink(t, lang):
+    for k in ARTS:
+        t = t.replace(f'href="#{k}"', f'href="{url(k, lang if lang in langs(k) else "en")}"')
+    return t
+
+
+PAGES = []
+for d in ('tulisan', 'en'):
+    shutil.rmtree(ROOT / d, ignore_errors=True)
+for lang in ('id', 'en'):
+    moved = {k: url(k, lang if lang in langs(k) else 'en') for k in ARTS}
+    redirect = f'<script>{{const u={json.dumps(moved)}[location.hash.slice(1)];if(u)location.replace(u)}}</script>\n'  # tautan lama #slug
+    site = {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Agung Wasono', 'inLanguage': ['id', 'en'], 'publisher': {'@id': SITE + '/#person'}}
+    prof = {'@type': 'ProfilePage', 'url': SITE + BASE[lang], 'inLanguage': lang, 'mainEntity': {'@id': SITE + '/#person'}}
+    page(lang, BASE[lang], BASE, *HOME[lang], relink(pick(main, lang), lang), [person, site, prof], 'profile', redirect)
+for k, a in ARTS.items():
+    for lang in langs(k):
+        body = pick(a, lang).replace(' hidden>', '>', 1)
+        body = relink(body, lang).replace('href="#', f'href="{BASE[lang]}#')
+        h1 = text(re.search(r'<h1[^>]*>(.*?)</h1>', body, re.S)[1])
+        item = next(x for x in re.findall(r'<li>.*?</li>', main, re.S) if f'href="#{k}"' in x)
+        desc = text(pick(re.search(r'<p>.*?</p>', item, re.S)[0], lang))
+        by = re.search(r'class="by">([^<]*)', body)
+        authors = [{'@id': SITE + '/#person', '@type': 'Person', 'name': 'Agung Wasono', 'url': SITE + '/'}]
+        if by and 'Djonieri' in by[1]:
+            authors.insert(0, {'@type': 'Person', 'name': 'Djonieri'})
+        ld = {'@type': 'Thesis' if k.startswith('tesis') else 'Article', 'headline': h1, 'description': desc, 'inLanguage': lang, 'author': authors,
+              'datePublished': DATES[k], 'image': SITE + '/agung-wasono.jpg', 'mainEntityOfPage': SITE + url(k, lang), 'isPartOf': {'@id': SITE + '/#website'}}
+        if ld['datePublished'] is None:
+            del ld['datePublished']
+        crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Agung Wasono', 'item': SITE + BASE[lang]},
+                                                                {'@type': 'ListItem', 'position': 2, 'name': h1}]}
+        page(lang, url(k, lang), {l: url(k, l) for l in langs(k)}, h1 + ' | Agung Wasono', desc, '<main id="top">\n' + body + '\n</main>', [ld, crumbs], 'article')
+
+(ROOT / 'style.css').write_text(css.strip() + '\n')
+today = datetime.date.today().isoformat()
+rows = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{u}"/>' for l, u in al.items()) + '</url>\n'
+               for p, al in PAGES)
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + rows + '</urlset>\n')
+(ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+print(len(PAGES), 'halaman')
