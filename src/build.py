@@ -13,7 +13,7 @@ S = (ROOT / 'src/site.html').read_text()
 DATES = {'tarif-trump': '2025-04', 'think-globally': '2024-08', 'risiko-iklim': '2026-09-08', 'dana-pensiun': '2026-05-22',
  'asuransi-huru-hara': '2025-10-24', 'reasuransi-brics': '2025-07-28', 'peta-jalan-penjaminan': '2024-10-14',
  'ekosistem-penjaminan': '2024-06-29', 'asuransi-wajib': '2023-04-04', 'mandatory-insurance': '2023-04-03',
- 'literasi-unit-link': '2023-02-24', 'sby-growth': '2014', 'pasca-mdgs': '2014', 'anggota-dpr': '2013-12',
+ 'literasi-unit-link': '2023-02-24', 'causindy-perceptions': '2017', 'sby-growth': '2014', 'pasca-mdgs': '2014', 'anggota-dpr': '2013-12',
  'decentralising-education': None, 'evidence-policy': '2015-03', 'rct-gold-standard': '2015-04', 'tesis-unsw': '2016-11', 'tesis-ui': '2012'}
 HOME = {'id': ('Agung Wasono | Kebijakan Publik, Sektor Keuangan, dan Kerja Sama Internasional',
                'Situs pribadi Agung Wasono, Senior Deputy Director di OJK: profil, karier, opini, buku, dan tesis tentang kebijakan publik, asuransi, dana pensiun, dan pembangunan.'),
