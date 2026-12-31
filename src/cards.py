@@ -19,7 +19,7 @@ meta = lambda s, n: html.unescape(re.search(rf'<meta (?:name|property)="{n}" con
 KIND = {'id': ('Tulisan', 'Tesis'), 'en': ('Writing', 'Thesis')}
 with sync_playwright() as p:
     g = p.chromium.launch(channel='chrome').new_page(viewport={'width': 1200, 'height': 630})
-    for f in [ROOT / 'index.html', ROOT / 'en/index.html', ROOT / 'tentang-saya/index.html', ROOT / 'en/about-me/index.html', ROOT / 'seri-demokrasi-elektoral/index.html', ROOT / 'en/electoral-democracy-series/index.html', *sorted(ROOT.glob('tulisan/*/index.html')), *sorted(ROOT.glob('en/writing/*/index.html'))]:
+    for f in [ROOT / 'index.html', ROOT / 'en/index.html', ROOT / 'tentang-saya/index.html', ROOT / 'en/about-me/index.html', ROOT / 'seri-demokrasi-elektoral/index.html', ROOT / 'en/electoral-democracy-series/index.html', ROOT / 'di-media/index.html', ROOT / 'en/in-the-media/index.html', *sorted(ROOT.glob('tulisan/*/index.html')), *sorted(ROOT.glob('en/writing/*/index.html'))]:
         s = f.read_text(); k = f.parent.name; lang = re.search(r'<html lang="(\w+)"', s)[1]
         home = f.parent in (ROOT, ROOT / 'en'); k = 'home' if home else k
         title, desc = meta(s, 'og:title'), meta(s, 'description')
@@ -37,6 +37,9 @@ with sync_playwright() as p:
             elif k in ('seri-demokrasi-elektoral', 'electoral-democracy-series'):
                 kind = {'id': 'Seri buku', 'en': 'Book series'}[lang]
                 art = '<div class="a" style="background:#bfe0f4;display:grid;grid-template-columns:auto auto;place-content:center;gap:26px">' + ''.join(f'<img style="height:250px;border-radius:5px;box-shadow:0 8px 22px #10264a66" src="data:image/webp;base64,{base64.b64encode((ROOT / f"img/cover/seri-{n}.webp").read_bytes()).decode()}">' for n in (1, 9, 15, 4)) + '</div>'
+            elif k in ('di-media', 'in-the-media'):
+                kind = {'id': 'Liputan media', 'en': 'Press coverage'}[lang]
+                art = '<div class="a" style="background:#bfe0f4;display:grid;place-content:center;gap:20px">' + ''.join(f'<img style="width:330px;border-radius:10px;box-shadow:0 6px 18px #10264a4d" src="data:image/svg+xml;base64,{base64.b64encode((ROOT / f"img/media-{n}.svg").read_bytes()).decode()}">' for n in ('taksi', 'transparansi-kpu', 'polri-mudik')) + '</div>'
             elif cov.exists():
                 art = f'<div class="a" style="background:#bfe0f4;display:grid;place-items:center"><img style="height:540px;border-radius:6px;box-shadow:0 10px 30px #10264a66" src="data:image/webp;base64,{base64.b64encode(cov.read_bytes()).decode()}"></div>'
             else:
