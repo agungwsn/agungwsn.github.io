@@ -30,7 +30,11 @@ with sync_playwright() as p:
             art = f'<div class="a" style="background:#bfe0f4">{art}</div>'
         else:
             kind, title = KIND[lang][k.startswith('tesis')], title.removesuffix(' | Agung Wasono')
-            art = f'<div class="a" style="background-image:url(data:image/svg+xml;base64,{base64.b64encode((ROOT / f"img/{k}.svg").read_bytes()).decode()})"></div>'
+            cov = ROOT / f'img/cover/{k}-{lang}.webp'  # sampul buku ditampilkan utuh
+            if cov.exists():
+                art = f'<div class="a" style="background:#bfe0f4;display:grid;place-items:center"><img style="height:540px;border-radius:6px;box-shadow:0 10px 30px #10264a66" src="data:image/webp;base64,{base64.b64encode(cov.read_bytes()).decode()}"></div>'
+            else:
+                art = f'<div class="a" style="background-image:url(data:image/svg+xml;base64,{base64.b64encode((ROOT / f"img/{k}.svg").read_bytes()).decode()})"></div>'
         esc = html.escape
         g.set_content(f'<html lang="{lang}"><style>{STYLE}</style><body><div class="t"><div class="k">{kind}</div><h1>{esc(title)}</h1><p>{esc(desc)}</p><div class="f">{"" if home else "Agung Wasono"}<span>agungwsn.github.io</span></div></div>{art}')
         g.evaluate('document.fonts.ready')
