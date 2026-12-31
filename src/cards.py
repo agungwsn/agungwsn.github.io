@@ -19,7 +19,7 @@ meta = lambda s, n: html.unescape(re.search(rf'<meta (?:name|property)="{n}" con
 KIND = {'id': ('Tulisan', 'Tesis'), 'en': ('Writing', 'Thesis')}
 with sync_playwright() as p:
     g = p.chromium.launch(channel='chrome').new_page(viewport={'width': 1200, 'height': 630})
-    for f in [ROOT / 'index.html', ROOT / 'en/index.html', ROOT / 'seri-demokrasi-elektoral/index.html', ROOT / 'en/electoral-democracy-series/index.html', *sorted(ROOT.glob('tulisan/*/index.html')), *sorted(ROOT.glob('en/writing/*/index.html'))]:
+    for f in [ROOT / 'index.html', ROOT / 'en/index.html', ROOT / 'tentang-saya/index.html', ROOT / 'en/about-me/index.html', ROOT / 'seri-demokrasi-elektoral/index.html', ROOT / 'en/electoral-democracy-series/index.html', *sorted(ROOT.glob('tulisan/*/index.html')), *sorted(ROOT.glob('en/writing/*/index.html'))]:
         s = f.read_text(); k = f.parent.name; lang = re.search(r'<html lang="(\w+)"', s)[1]
         home = f.parent in (ROOT, ROOT / 'en'); k = 'home' if home else k
         title, desc = meta(s, 'og:title'), meta(s, 'description')
@@ -31,7 +31,10 @@ with sync_playwright() as p:
         else:
             kind, title = KIND[lang][k.startswith('tesis')], title.removesuffix(' | Agung Wasono')
             cov = ROOT / f'img/cover/{k}-{lang}.webp'  # sampul buku ditampilkan utuh
-            if k in ('seri-demokrasi-elektoral', 'electoral-democracy-series'):
+            if k in ('tentang-saya', 'about-me'):
+                kind = {'id': 'Profil', 'en': 'Profile'}[lang]
+                art = f'<div class="a" style="background-image:url(data:image/jpeg;base64,{base64.b64encode((ROOT / "agung-wasono.jpg").read_bytes()).decode()})"></div>'
+            elif k in ('seri-demokrasi-elektoral', 'electoral-democracy-series'):
                 kind = {'id': 'Seri buku', 'en': 'Book series'}[lang]
                 art = '<div class="a" style="background:#bfe0f4;display:grid;grid-template-columns:auto auto;place-content:center;gap:26px">' + ''.join(f'<img style="height:250px;border-radius:5px;box-shadow:0 8px 22px #10264a66" src="data:image/webp;base64,{base64.b64encode((ROOT / f"img/cover/seri-{n}.webp").read_bytes()).decode()}">' for n in (1, 9, 15, 4)) + '</div>'
             elif cov.exists():
