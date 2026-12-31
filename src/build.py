@@ -20,6 +20,11 @@ HOME = {'id': ('Agung Wasono | Kebijakan Publik, Sektor Keuangan, dan Kerja Sama
         'en': ('Agung Wasono | Public Policy, Financial Sector and International Cooperation',
                'Personal website of Agung Wasono, Senior Deputy Director at Indonesia’s OJK: profile, career, opinion, books and theses on public policy, insurance, pensions and development.')}
 BASE = {'id': '/', 'en': '/en/'}
+# Halaman tersendiri di menu. Buku-bukunya hanya berbahasa Indonesia, tetapi halamannya dwibahasa.
+SERI = 'seri-demokrasi-elektoral'
+SERI_URL = {'id': '/seri-demokrasi-elektoral/', 'en': '/en/electoral-democracy-series/'}
+SERI_META = {'id': ('Seri Demokrasi Elektoral | Agung Wasono', 'Enam belas buku Kemitraan tentang sistem pemilu, manajemen pemilu, dan penegakan hukum pemilu di Indonesia. Tersedia dalam bahasa Indonesia, lengkap dengan tautan unduh.'),
+             'en': ('Electoral Democracy Series | Agung Wasono', 'Sixteen Kemitraan books on Indonesia’s electoral system, election management and election law enforcement, with download links. Books in Indonesian only.')}
 
 
 def pick(t, lang):
@@ -81,6 +86,7 @@ def page(lang, path, alts, title, desc, body, ld, kind, extra=''):
         links += f'<link rel="alternate" hreflang="x-default" href="{SITE}{alts["id"]}">\n'
     head = pick(header, lang)
     home = path == BASE[lang]
+    head = head.replace(f'href="#{SERI}"', f'href="{SERI_URL[lang]}"' + (' aria-current="page"' if path == SERI_URL[lang] else ''))
     head = head.replace('href="#top"', f'href="{BASE[lang]}"')
     if not home:
         head = head.replace('href="#', f'href="{BASE[lang]}#')
@@ -135,14 +141,23 @@ def relink(t, lang):
 
 
 PAGES = []
-for d in ('tulisan', 'en'):
+for d in ('tulisan', 'en', SERI):
     shutil.rmtree(ROOT / d, ignore_errors=True)
 for lang in ('id', 'en'):
-    moved = {k: url(k, lang if lang in langs(k) else 'en') for k in ARTS}
+    moved = {k: url(k, lang if lang in langs(k) else 'en') for k in ARTS} | {SERI: SERI_URL[lang]}
     redirect = f'<script>{{const u={json.dumps(moved)}[location.hash.slice(1)];if(u)location.replace(u)}}</script>\n'  # tautan lama #slug
     site = {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Agung Wasono', 'inLanguage': ['id', 'en'], 'publisher': {'@id': SITE + '/#person'}}
     prof = {'@type': 'ProfilePage', 'url': SITE + BASE[lang], 'inLanguage': lang, 'mainEntity': {'@id': SITE + '/#person'}}
     page(lang, BASE[lang], BASE, *HOME[lang], relink(pick(main, lang), lang), [person, site, prof], 'profile', redirect)
+seri = re.search(r'<article class="sde".*?</article>', S, re.S)[0]
+for lang in ('id', 'en'):
+    t, d = SERI_META[lang]
+    body = pick(seri, lang).replace(' hidden>', '>', 1)
+    books = [{'@type': 'ListItem', 'position': n, 'item': {'@type': 'Book', 'name': text(m[1]), 'inLanguage': 'id', 'publisher': {'@type': 'Organization', 'name': 'Kemitraan'}}}
+             for n, m in enumerate(re.finditer(r'<h3[^>]*>(.*?)</h3>', body), 1)]
+    ld = {'@type': 'CollectionPage', 'name': t.split(' | ')[0], 'description': d, 'url': SITE + SERI_URL[lang], 'inLanguage': lang, 'isPartOf': {'@id': SITE + '/#website'},
+          'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(books), 'itemListElement': books}}
+    page(lang, SERI_URL[lang], SERI_URL, t, d, '<main id="top">\n' + body + '\n</main>', [ld], 'website')
 for k, a in ARTS.items():
     for lang in langs(k):
         body = pick(a, lang).replace(' hidden>', '>', 1)
