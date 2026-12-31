@@ -129,12 +129,14 @@ h1:has(>.ic),h2:has(>.ic),h3:has(>.ic){display:flex;gap:.36em}h1>.ic,h2>.ic,h3>.
 
 .mda{background:#fff;padding:clamp(40px,6vw,72px) 0 88px}.mda h1{font-size:clamp(38px,5vw,60px);color:var(--navy)}.mda .lead{font-size:20px;line-height:1.55;max-width:38em;margin:22px 0 0}
 .mda ul{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
-.mda li{--c:var(--navy);display:flex;flex-direction:column;background:var(--pale);border-radius:10px;overflow:hidden}.mda li:nth-child(4n+2),.mda li:nth-child(4n+3){--c:var(--maroon)}
+.mda li{--c:var(--navy);display:flex;flex-direction:column;background:var(--pale);border-radius:10px;overflow:hidden}.mda li:nth-child(4n+2),.mda li:nth-child(4n+5){--c:var(--maroon)}
 .mda .ps{display:flex;flex-direction:column;flex:1}.mda .ps img{display:block;width:100%;height:auto;aspect-ratio:2.3;object-fit:cover}.mda .nq .ps img{aspect-ratio:16/9;flex:1}
 .mda blockquote{margin:-1px 0 0;flex:1;background:var(--c);padding:26px 30px 28px;color:#fff}.mda blockquote p{font:600 clamp(23px,2.1vw,29px)/1.24 Newsreader,Georgia,serif;letter-spacing:-.01em;text-wrap:pretty}
 .mda .who{margin-top:16px;font-size:16px;font-weight:600;color:var(--sky)}.mda blockquote small{display:block;margin-top:6px;font-size:14.5px;line-height:1.45;font-weight:400;color:#fff}
 .mda .bd{padding:22px 30px 20px;display:flex;flex-direction:column}.mda .sr{font-size:15px;line-height:1.4;font-weight:600;color:var(--maroon)}.mda h2{font-size:24px;line-height:1.2;letter-spacing:0;margin:6px 0 10px;color:var(--navy)}.mda .bd p:not(.sr){font-size:16px}
 .mda .src{display:flex;flex-wrap:wrap;gap:0 20px;padding-top:8px}.mda .src a{padding:10px 0;font-size:16px;font-weight:600}
+@media(min-width:861px){.mda .wide{grid-column:1/-1;display:grid;grid-template:1fr auto/1fr 1fr}.mda .wide .ps{display:contents}.mda .wide .ps img{height:100%;aspect-ratio:auto;min-height:250px}.mda .wide blockquote{grid-area:1/2/3/3;margin:0;padding:34px 38px;display:grid;align-content:center}}
+.mda .lq blockquote p{font-size:clamp(20px,1.75vw,24px);line-height:1.36}
 @media(max-width:860px){.mda ul{grid-template-columns:1fr;gap:24px}.mda li:nth-child(n){--c:var(--navy)}.mda li:nth-child(even){--c:var(--maroon)}}@media(max-width:480px){.mda blockquote,.mda .bd{padding-inline:20px}}
 
 
