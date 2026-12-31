@@ -70,9 +70,10 @@ header b a,nav a{text-decoration:none}nav{display:flex;gap:26px}nav a{padding:10
 
 
 .media{background:#fff}.media .in{max-width:44em;margin-top:18px}.media ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6vw}
-.media li{border-top:1px solid #10264a66;padding:16px 0}.media h3{font:600 20px/1.25 Newsreader,Georgia,serif;color:var(--maroon)}.media small{display:block;font-size:15px;font-weight:600;margin:4px 0}.media li p{font-size:15.5px;margin-top:5px}
-.media blockquote{margin:6px 0 0;padding-left:12px;border-left:3px solid var(--sky);font:500 16px/1.4 Newsreader,Georgia,serif}.media blockquote i{font:14px/1.4 "Instrument Sans",sans-serif;color:#46536b}
-.media li .src{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:2px}.media .src a{padding:6px 0;font-size:16px;font-weight:600}
+.media li{border-top:1px solid #10264a66;padding:16px 0}.media h3{font:600 23px/1.2 Newsreader,Georgia,serif;margin:0}.media small{display:block;font-size:15px;line-height:1.4;font-weight:600;color:var(--maroon);margin:4px 0}.media li p{font-size:15.5px;margin-top:5px}.media li .th{margin-top:4px;padding:8px 0}
+.media .src{display:flex;flex-wrap:wrap;gap:0 14px}.media .src a,.media summary{padding:8px 0;font-size:16px;line-height:1.35;font-weight:600}
+.media summary{cursor:pointer;color:var(--maroon)}.media details[open]{flex-basis:100%}
+.media blockquote{margin:0 0 6px;padding-left:12px;border-left:3px solid var(--sky);font:500 16px/1.4 Newsreader,Georgia,serif}.media blockquote i{font:14px/1.4 "Instrument Sans",sans-serif;color:#46536b}
 @media(max-width:760px){.media ul{grid-template-columns:1fr}}
 
 

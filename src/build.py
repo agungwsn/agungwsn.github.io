@@ -53,6 +53,8 @@ css = '\n'.join(re.findall(r'<style>(.*?)</style>', svg_free, re.S)).replace('[d
 css = css.replace('.lang button', '.lang a').replace('[aria-pressed=true]', '[aria-current]')
 css += '\n.lang a{display:grid;place-items:center;text-decoration:none}\n'
 VER = hashlib.sha256(css.encode()).hexdigest()[:8]  # agar browser tidak memakai gaya lama
+# GitHub Pages menyimpan laman 10 menit di browser. Bila versi di server lebih baru, muat ulang sekali.
+FRESH = """<script>fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(r=>{const m=r.headers.get('last-modified');if(!r.ok||!m||Date.parse(m)<=Date.parse(document.lastModified)||sessionStorage.fresh===m)return;sessionStorage.fresh=m;return fetch(location.href,{cache:'reload'}).then(()=>location.reload())}).catch(()=>{})</script>"""
 header = re.search(r'<header>.*?</header>', S, re.S)[0]
 footer = re.search(r'<footer>.*?</footer>', S, re.S)[0]
 main = re.search(r'<main id="top">.*?</main>', S, re.S)[0]
@@ -110,6 +112,7 @@ def page(lang, path, alts, title, desc, body, ld, kind, extra=''):
 {extra}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {fonts}
 <link rel="stylesheet" href="/style.css?v={VER}">
+{FRESH}
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False).replace('</', '<\\/')}</script>
 </head>
 <body>
