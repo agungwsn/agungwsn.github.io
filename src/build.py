@@ -14,7 +14,7 @@ DATES = {'tarif-trump': '2025-04', 'think-globally': '2024', 'risiko-iklim': '20
  'asuransi-huru-hara': '2025-10-24', 'reasuransi-brics': '2025-07-28', 'peta-jalan-penjaminan': '2024-10-14',
  'ekosistem-penjaminan': '2024-06-29', 'asuransi-wajib': '2023-04-04', 'mandatory-insurance': '2023-04-03',
  'literasi-unit-link': '2023-02-24', 'causindy-perceptions': '2017', 'sby-growth': '2014', 'pasca-mdgs': '2014', 'anggota-dpr': '2013-12',
- 'decentralising-education': '2015', 'evidence-policy': '2015-03', 'climate-policy': '2015-06-03', 'mdgs-post-2015': '2015-06-01', 'principals-dilemma': '2015-03-25', 'rct-gold-standard': '2015-04', 'tesis-unsw': '2016-11', 'tesis-ui': '2012'}
+ 'decentralising-education': '2015', 'evidence-policy': '2015-03', 'refugees-norway': '2015-06-07', 'climate-policy': '2015-06-03', 'mdgs-post-2015': '2015-06-01', 'principals-dilemma': '2015-03-25', 'rct-gold-standard': '2015-04', 'tesis-unsw': '2016-11', 'tesis-ui': '2012'}
 HOME = {'id': ('Agung Wasono | Kebijakan Publik, Sektor Keuangan, dan Kerja Sama Internasional',
                'Situs pribadi Agung Wasono, Senior Deputy Director di OJK: profil, karier, opini, buku, dan tesis tentang kebijakan publik, asuransi, dana pensiun, dan pembangunan.'),
         'en': ('Agung Wasono | Public Policy, Financial Sector and International Cooperation',
