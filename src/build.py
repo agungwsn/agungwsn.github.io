@@ -13,7 +13,7 @@ S = (ROOT / 'src/site.html').read_text()
 DATES = {'tarif-trump': '2025-04', 'think-globally': '2024', 'risiko-iklim': '2026-09-08', 'dana-pensiun': '2026-05-22', 'pension-for-all': '2026',
  'asuransi-huru-hara': '2025-10-24', 'reasuransi-brics': '2025-07-28', 'peta-jalan-penjaminan': '2024-10-14',
  'ekosistem-penjaminan': '2024-06-29', 'asuransi-wajib': '2023-04-04', 'mandatory-insurance': '2023-04-03',
- 'literasi-unit-link': '2023-02-24', 'causindy-perceptions': '2017', 'sby-growth': '2014', 'pasca-mdgs': '2014', 'anggota-dpr': '2013-12',
+ 'literasi-unit-link': '2023-02-24', 'causindy-perceptions': '2017', 'sby-growth': '2014-09-11', 'pasca-mdgs': '2014', 'anggota-dpr': '2013-12',
  'decentralising-education': '2015-02-23', 'evidence-policy': '2015-03-18', 'imf-governance': '2016-10-30', 'r2p-sovereignty': '2016-05-27', 'ngo-corruption': '2016-05-05', 'aid-worker-pay-gap': '2016-04-22', 'capacity-building': '2016-04-07', 'plain-packaging': '2015-10-31', 'kampung-pulo': '2015-09-08', 'death-penalty-campaign': '2015-09-01', 'refugees-norway': '2015-06-07', 'climate-policy': '2015-06-03', 'mdgs-post-2015': '2015-06-01', 'does-aid-work': '2015-03-30', 'principals-dilemma': '2015-03-25', 'science-politics-policy': '2015-04-23', 'rct-gold-standard': '2015-04-04', 'tesis-unsw': '2016-11', 'tesis-ui': '2012'}
 HOME = {'id': ('Agung Wasono | Kebijakan Publik, Sektor Keuangan, dan Kerja Sama Internasional',
                'Situs pribadi Agung Wasono, Senior Deputy Director di OJK: profil, karier, opini, buku, dan tesis tentang kebijakan publik, asuransi, dana pensiun, dan pembangunan.'),
