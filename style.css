@@ -151,6 +151,6 @@ h1:has(>.ic),h2:has(>.ic),h3:has(>.ic){display:flex;gap:.36em}h1>.ic,h2>.ic,h3>.
 .sde h3{font:600 23px/1.2 Newsreader,Georgia,serif;margin:0}.sde li p{margin:6px 0 0;font-size:16px}.sde li .sb{margin-top:3px;font-size:15px;line-height:1.4;color:#46536b}.sde small{display:block;margin-top:6px;font-size:15px;font-weight:600;color:var(--p)}
 .sde .dl{position:relative;display:inline-block;padding:9px 0;font-size:16px;font-weight:600}.sde .no{color:#46536b}
 @media(max-width:860px){.sde ol{grid-template-columns:1fr}}@media(max-width:480px){.sde li{grid-template-columns:76px minmax(0,1fr);gap:16px}.sde .cov img,.sde .bk{width:76px;height:105px}.sde .bk{padding:8px 4px;font-size:8.5px}.sde .bk b{margin-top:14px;font-size:16px}}
-nav [aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+nav [aria-current],.dd:has([aria-current]) summary{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
 .lang a{display:grid;place-items:center;text-decoration:none}

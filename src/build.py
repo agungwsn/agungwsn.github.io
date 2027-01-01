@@ -96,6 +96,7 @@ def page(lang, path, alts, title, desc, body, ld, kind, extra=''):
     home = path == BASE[lang]
     for k, u in ((SERI, SERI_URL), (ABOUT, ABOUT_URL), ('media', MEDIA_URL)):
         head = head.replace(f'href="#{k}"', f'href="{u[lang]}"' + (' aria-current="page"' if path == u[lang] else ''))
+    head = head.replace('href="#seri-bagian-', f'href="{SERI_URL[lang]}#seri-bagian-')
     head = head.replace('href="#top"', f'href="{BASE[lang]}"')
     if not home:
         head = head.replace('href="#', f'href="{BASE[lang]}#')
