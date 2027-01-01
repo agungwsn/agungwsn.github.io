@@ -68,6 +68,8 @@ css += '\n.lang a{display:grid;place-items:center;text-decoration:none}\n'
 VER = hashlib.sha256(css.encode()).hexdigest()[:8]  # agar browser tidak memakai gaya lama
 # GitHub Pages menyimpan laman 10 menit di browser. Bila versi di server lebih baru, muat ulang sekali.
 FRESH = """<script>fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(r=>{const m=r.headers.get('last-modified');if(!r.ok||!m||Date.parse(m)<=Date.parse(document.lastModified)||sessionStorage.fresh===m)return;sessionStorage.fresh=m;return fetch(location.href,{cache:'reload'}).then(()=>location.reload())}).catch(()=>{})</script>"""
+# Ilustrasi bergantian (<figure class="clip sld">): ganti tiap 5 detik, berhenti saat dipilih, disorot, atau pengguna meminta gerak dikurangi
+SLIDES = """<script>for(const f of document.querySelectorAll('.sld')){const S=[...f.querySelectorAll('.st>div')],B=[...f.querySelectorAll('.ct button:not(.pp)')],p=f.querySelector('.pp'),[ps,pl]=p.dataset.t.split('|');let n=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,hold=false;const show=k=>{n=k;S.forEach((s,i)=>s.classList.toggle('on',i===k));B.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))},set=v=>{run=v;p.textContent=v?ps:pl};set(run);f.classList.add('js');B.forEach((b,i)=>b.onclick=()=>{set(false);show(i)});p.onclick=()=>set(!run);const st=f.querySelector('.st');for(const[e,v]of[["mouseenter",true],["focusin",true],["mouseleave",false],["focusout",false]])st.addEventListener(e,()=>hold=v);setInterval(()=>{if(run&&!hold&&!document.hidden)show((n+1)%S.length)},5000)}</script>"""
 header = re.search(r'<header>.*?</header>', S, re.S)[0]
 footer = re.search(r'<footer>.*?</footer>', S, re.S)[0]
 contact = re.search(r'<section class="band contact" id="kontak">.*?</section>', S, re.S)[0]  # tampil di bawah semua halaman
@@ -136,7 +138,7 @@ def page(lang, path, alts, title, desc, body, ld, kind, extra=''):
 <body>
 {head}
 {body}
-{pick(footer, lang)}
+{pick(footer, lang)}{chr(10) + SLIDES if 'clip sld' in body else ''}
 </body>
 </html>
 '''
