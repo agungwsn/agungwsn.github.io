@@ -70,6 +70,7 @@ VER = hashlib.sha256(css.encode()).hexdigest()[:8]  # agar browser tidak memakai
 FRESH = """<script>fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(r=>{const m=r.headers.get('last-modified');if(!r.ok||!m||Date.parse(m)<=Date.parse(document.lastModified)||sessionStorage.fresh===m)return;sessionStorage.fresh=m;return fetch(location.href,{cache:'reload'}).then(()=>location.reload())}).catch(()=>{})</script>"""
 header = re.search(r'<header>.*?</header>', S, re.S)[0]
 footer = re.search(r'<footer>.*?</footer>', S, re.S)[0]
+contact = re.search(r'<section class="band contact" id="kontak">.*?</section>', S, re.S)[0]  # tampil di bawah semua halaman
 main = re.search(r'<main id="top">.*?</main>', S, re.S)[0]
 main = re.sub(r'<style>.*?</style>\n?', '', main, flags=re.S)
 fonts = re.search(r'<link rel="stylesheet" href="https://fonts[^>]*>', S)[0]
@@ -99,7 +100,8 @@ def page(lang, path, alts, title, desc, body, ld, kind, extra=''):
     head = head.replace('href="#seri-bagian-', f'href="{SERI_URL[lang]}#seri-bagian-')
     head = head.replace('href="#top"', f'href="{BASE[lang]}"')
     if not home:
-        head = head.replace('href="#', f'href="{BASE[lang]}#')
+        head = re.sub(r'href="#(?!kontak")', f'href="{BASE[lang]}#', head)
+        body += '\n' + pick(contact, lang)
     other = lambda l: alts.get(l, BASE[l] + '#tulisan')
     toggle = ''.join(f'<a href="{other(l)}" hreflang="{l}" lang="{l}" aria-label="{n}"{" aria-current=true" if l == lang else ""}>{l.upper()}</a>'
                      for l, n in (('id', 'Bahasa Indonesia'), ('en', 'English')))
