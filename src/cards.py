@@ -33,7 +33,7 @@ with sync_playwright() as p:
             cov = ROOT / f'img/cover/{k}-{lang}.webp'  # sampul buku ditampilkan utuh
             if k in ('tentang-saya', 'about-me'):
                 kind = {'id': 'Profil', 'en': 'Profile'}[lang]
-                art = f'<div class="a" style="background-image:url(data:image/jpeg;base64,{base64.b64encode((ROOT / "agung-wasono.jpg").read_bytes()).decode()})"></div>'
+                art = f'<div class="a" style="background:#10264a center/contain no-repeat;background-image:url(data:image/jpeg;base64,{base64.b64encode((ROOT / "agung-wasono.jpg").read_bytes()).decode()})"></div>'
             elif k in ('seri-demokrasi-elektoral', 'electoral-democracy-series'):
                 kind = {'id': 'Seri buku', 'en': 'Book series'}[lang]
                 art = '<div class="a" style="background:#bfe0f4;display:grid;grid-template-columns:auto auto;place-content:center;gap:26px">' + ''.join(f'<img style="height:250px;border-radius:5px;box-shadow:0 8px 22px #10264a66" src="data:image/webp;base64,{base64.b64encode((ROOT / f"img/cover/seri-{n}.webp").read_bytes()).decode()}">' for n in (1, 9, 15, 4)) + '</div>'
